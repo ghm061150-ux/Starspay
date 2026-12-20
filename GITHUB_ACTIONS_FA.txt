@@ -1,0 +1,55 @@
+STARSPAY — انتشار مستقیم از GitHub با GitHub Actions
+====================================================
+
+نکته: GitHub خودش میزبان اجرای بات نیست. GitHub Actions با هر Push، کد را به Telegram Serverless / TGCloud منتشر می‌کند؛ خود بات روی زیرساخت Telegram Serverless اجرا می‌شود.
+
+۱) ساخت Repository
+- در GitHub یک Repository جدید به نام starspay بساز.
+- ZIP را روی گوشی/کامپیوتر Extract کن.
+- محتویات داخل ZIP را آپلود کن، نه خود ZIP و نه یک فولدر مادر اضافی.
+- در ریشه Repository باید package.json و tgcloud.jsonc دیده شوند.
+- پوشه‌های tgcloud، web و .github را هم آپلود کن.
+- مسیر workflow باید دقیقاً این باشد:
+  .github/workflows/deploy.yml
+
+۲) گرفتن CLI Access Token
+- در Telegram به @BotFather برو.
+- بات Starspay را انتخاب کن.
+- Serverless را باز کن و CLI Access را فعال کن.
+- Access token مخصوص CLI را کپی کن.
+- این توکن با Bot API Token فرق دارد.
+- توکن را داخل فایل‌ها یا چت قرار نده.
+
+۳) افزودن Secret در GitHub
+- وارد Repository شو.
+- Settings → Secrets and variables → Actions
+- روی New repository secret بزن.
+- Name دقیقاً: TGCLOUD_TOKEN
+- Secret: همان CLI Access Token
+- Save کن.
+
+۴) اجرای Deploy
+- اگر workflow را همراه فایل‌ها آپلود کرده باشی، بعد از Commit به شاخه main یا master، انتشار خودکار شروع می‌شود.
+- برای اجرای دستی: تب Actions → Deploy Starspay to Telegram Serverless → Run workflow → Run workflow.
+- وارد اجرای workflow شو و لاگ هر مرحله را ببین.
+- اگر سبز شد، Deploy موفق بوده؛ اگر قرمز شد، خطای همان مرحله را باز کن.
+
+۵) دیتابیس
+- پس از اولین Deploy، از Actions همان workflow را دستی اجرا کن و گزینه
+  "Also apply safe database migrations only" را فعال کن.
+- این کار فقط تغییرات امن دیتابیس را اعمال می‌کند و هشدارها/تغییرات دستی را رد می‌کند.
+- اگر Migration باقی ماند، باید آن را جداگانه با CLI و بررسی تعاملی انجام داد؛ از --yes برای رد کردن کورکورانه هشدارها استفاده نکن.
+
+۶) Mini App
+- اولین Deploy آدرس میزبانی Mini App را در خروجی لاگ نشان می‌دهد؛ طبق مستندات معمولاً شبیه https://app<app_id>.tgcloud.ai/ است.
+- مقدار MINI_APP_URL در tgcloud/lib/config.js را با آدرس واقعی جایگزین کن.
+- در web/tonconnect-manifest.json مقدار url را همان آدرس و iconUrl را آدرس همان دامنه به‌همراه /icon.svg قرار بده.
+- تغییرات را Commit کن؛ GitHub Actions دوباره Deploy می‌کند.
+
+۷) نکات امنیتی
+- فقط CLI Access Token را در GitHub Secret با نام TGCLOUD_TOKEN ذخیره کن.
+- Bot API Token، کلید خصوصی/Seed کیف پول و رمزها را در Repository نگذار.
+- Secret را در لاگ‌ها echo نکن و در کد hardcode نکن.
+- تا وقتی تأمین‌کننده Stars/Premium و تسویه/امضای امن TON متصل و تست نشده‌اند، پرداخت واقعی را فعال نکن.
+
+اگر Deploy قرمز شد، متن خطای مرحله قرمز را بفرست؛ هیچ توکنی را ارسال نکن.

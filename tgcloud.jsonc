@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  "static": { "source": "web", "headers": [{ "path": "/*", "set": { "Referrer-Policy": "no-referrer" } }] },
+  "schedules": {
+    "hourly-report": { "task": "hourlyReport", "cron": "0 * * * *" },
+    "pending-reconcile": { "task": "reconcilePending", "cron": "*/10 * * * *" },
+    "private-backup": { "task": "backupSnapshot", "cron": "*/1 * * * *" }
+  }
+}

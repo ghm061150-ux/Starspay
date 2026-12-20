@@ -1,0 +1,30 @@
+Starspay — راه‌اندازی نسخه تست TGCloud
+
+1) Node.js 18 یا بالاتر نصب باشد.
+2) فایل ZIP را استخراج کنید؛ فایل package.json و پوشه tgcloud باید در ریشه پروژه باشند.
+3) npm install
+4) در tgcloud/lib/config.js شناسه‌ها و مقادیر پیکربندی را بررسی کنید.
+   OWNER_IDS و DEVELOPER_IDS و MANAGEMENT_CHAT_ID از قبل تنظیم شده‌اند.
+   BACKUP_CHAT_ID عمداً صفر است؛ یک کانال خصوصی مستقل برای بکاپ بسازید و شناسه آن را قرار دهید.
+5) npx tgcloud login
+   از BotFather > Bot > Serverless > CLI Access توکن CLI را بگیرید.
+   این توکن را در چت با هیچ‌کس به اشتراک نگذارید.
+6) npx tgcloud push؛ آدرس Mini App که TGCloud چاپ می‌کند را بردارید.
+7) همان آدرس را در CONFIG.MINI_APP_URL و هر دو مقدار REPLACE_WITH_TGCLOUD_APP_HOST در web/tonconnect-manifest.json قرار دهید.
+8) npx tgcloud push (بار دوم برای انتشار Manifest و آدرس اتصال کیف پول)
+9) npx tgcloud webhook sync (برای فعال‌شدن دریافت pre_checkout_query)
+10) npx tgcloud migrate
+11) npx tgcloud status
+12) ربات را به گروه مدیریت اضافه کنید و اجازه ارسال پیام/فایل بدهید.
+13) اول با حساب‌های آزمایشی، /start، ثبت سفارش، لغو سفارش و پنل مدیریت را تست کنید.
+
+دستورات مدیریت:
+/admin یا /menu | /help | /status | /health | /api
+/orders | /pending | /failed | /order SPxxxxxx | /cancel SPxxxxxx | /complete CODE DELIVERY_REF
+/price stars 0.001 | /price premium3 2.5 | /price sell 0.0005
+/bot on|off | /stars on|off | /premium on|off | /sell on|off
+/deposit on|off | /withdraw on|off | /balance USER_ID | /user USER_ID
+/ban USER_ID | /unban USER_ID | /vip USER_ID | /vipset USER_ID LEVEL
+/coupon CODE percent VALUE MAX_USES | /report | /profit today | /logs | /backup
+
+هشدار: فاکتور Telegram Stars با ارز XTR و ثبت successful_payment پیاده‌سازی شده و TON Connect برای ذخیره آدرس عمومی کیف پول فعال است. اما تأمین‌کننده خودکار Stars/Premium، امضای امن پرداخت TON، تسویه خودکار فروش Stars و تأیید واریز/برداشت روی زنجیره هنوز به سرویس/کلیدهای امن و تست انتها‌به‌انتها نیاز دارند. هیچ پرداختی را دستی completed نکنید و هیچ کلید خصوصی/Seed/API secret را در سورس یا چت قرار ندهید.

@@ -1,0 +1,15 @@
+{
+  "name": "starspay-serverless",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Starspay Telegram Serverless bot",
+  "devDependencies": { "@tgcloud/cli": "^0.3.0" },
+  "scripts": {
+    "status": "tgcloud status",
+    "push": "tgcloud push",
+    "migrate": "tgcloud migrate",
+    "webhook": "tgcloud webhook sync",
+    "deploy": "tgcloud push && tgcloud migrate"
+  }
+}
