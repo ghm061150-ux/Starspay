@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f"><title>Starspay • TON Wallet</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://unpkg.com/@tonconnect/ui@6.2.1/dist/tonconnect-ui.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2d;--line:#1b3551;--blue:#398bff;--cyan:#51c9f5;--text:#edf5ff;--muted:#91a7bf;--green:#20c99a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#15365a 0,transparent 55%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:22px 18px calc(28px + env(safe-area-inset-bottom))}
+.shell{max-width:460px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 28px}.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:850;letter-spacing:2px}.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#347fff,#47c6f4);color:white;font-weight:900;box-shadow:0 6px 24px #2579ff55}.tag{font-size:10px;letter-spacing:1.5px;color:#a8c9eb;border:1px solid #315274;border-radius:30px;padding:7px 10px}
+.card{background:linear-gradient(150deg,#12243aee,#0a1728f2);border:1px solid #29415b;border-radius:26px;padding:25px 22px;box-shadow:0 28px 80px #0008;overflow:hidden}.eyebrow{font-size:11px;color:#73bfff;font-weight:750;letter-spacing:1.4px}.title{font-size:25px;line-height:1.35;margin:10px 0 8px;font-weight:850}.sub{color:var(--muted);font-size:13px;line-height:1.9;margin:0 0 20px}.balance{border:1px solid #24415f;background:linear-gradient(125deg,#142c48,#10243a);border-radius:18px;padding:16px;margin:18px 0 22px}.balance-head{display:flex;justify-content:space-between;color:#9eb5cc;font-size:11px}.coin{color:#d7eaff}.amount{font-size:27px;font-weight:850;margin-top:12px}.amount small{font-size:11px;color:#83a1bf;font-weight:500;margin-right:5px}.connect-wrap{display:flex;justify-content:center;min-height:52px;margin:8px 0 16px}.connect-wrap button{font-family:inherit!important}.status{border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--muted);font-size:12px;line-height:1.8;background:#ffffff06;overflow-wrap:anywhere}.status.connected{border-color:#1b806f;color:#a9f6df;background:#0cc9b010}.disconnect{display:none;width:100%;margin-top:12px;padding:12px;border:1px solid #5b3542;border-radius:13px;background:#351b2a;color:#ffc1d0;font-weight:700}.disconnect.show{display:block}.secure{display:flex;gap:8px;align-items:center;justify-content:center;color:#8da7bd;font-size:10px;margin-top:18px;text-align:center}.secure span{color:var(--green)}.divider{height:1px;background:#1e344a;margin:22px 0}.step{display:flex;gap:13px;margin:14px 0}.step-icon{flex:0 0 34px;height:34px;border:1px solid #2c5278;border-radius:11px;display:grid;place-items:center;color:#78baff;font-size:11px;font-weight:800}.step b{font-size:12px}.step p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.8}.foot{color:#627c96;text-align:center;font-size:10px;margin-top:17px}
+</style></head>
+<body><main class="shell">
+<header class="top"><div class="brand"><span class="logo">S</span><span>STARSPAY</span></div><span class="tag">TON CONNECT</span></header>
+<section class="card">
+<div class="eyebrow">اتصال امن و مستقیم</div><h1 class="title">کیف پول TON خودت رو وصل کن</h1>
+<p class="sub">کیف پولت رو از طریق TON Connect متصل کن تا آدرس دریافت TON برای تسویه فروش Stars ذخیره بشه. کلید خصوصی همیشه داخل کیف پول خودت می‌مونه.</p>
+<div class="balance"><div class="balance-head"><span>شبکه</span><span class="coin">◈ TON Mainnet</span></div><div class="amount">TON <small>Wallet connection</small></div></div>
+<div class="connect-wrap"><div id="ton-connect"></div></div>
+<div class="status" id="status">در حال آماده‌سازی اتصال کیف پول…</div>
+<button class="disconnect" id="disconnect">قطع اتصال کیف پول</button>
+<div class="secure"><span>●</span> اتصال با TON Connect · بدون دریافت کلید خصوصی یا عبارت بازیابی</div>
+<div class="divider"></div>
+<div class="step"><div class="step-icon">01</div><div><b>انتخاب کیف پول</b><p>کیف پول سازگار با TON را انتخاب کن.</p></div></div>
+<div class="step"><div class="step-icon">02</div><div><b>تأیید اتصال</b><p>درخواست اتصال را در برنامه کیف پول تأیید کن.</p></div></div>
+<div class="step"><div class="step-icon">03</div><div><b>ذخیره آدرس</b><p>آدرس عمومی کیف پول برای تسویه سفارش‌ها در حساب Starspay ذخیره می‌شود.</p></div></div>
+</section><div class="foot">STARSPAY • SECURE WALLET LINK</div>
+</main>
+<script>
+(() => {
+ const tg=window.Telegram?.WebApp;
+ if(tg){tg.ready();tg.expand();}
+ const status=document.getElementById('status'),disconnect=document.getElementById('disconnect');
+ const say=(msg,ok=false)=>{status.textContent=msg;status.classList.toggle('connected',ok);};
+ const save=(input)=>new Promise((resolve,reject)=>{
+   if(!tg?.Serverless?.call){reject(new Error('این صفحه باید از داخل ربات Starspay باز شود.'));return;}
+   tg.Serverless.call('saveWallet',input,(err,result)=>err?reject(new Error(err.message||'خطا در ذخیره کیف پول')):resolve(result));
+ });
+ try{
+   if(!window.TON_CONNECT_UI?.TonConnectUI) throw new Error('کتابخانه TON Connect بارگذاری نشد. صفحه را دوباره باز کنید.');
+   const ui=new TON_CONNECT_UI.TonConnectUI({manifestUrl:location.origin+'/tonconnect-manifest.json',buttonRootId:'ton-connect'});
+   ui.uiOptions={language:(tg?.initDataUnsafe?.user?.language_code||'fa').startsWith('fa')?'fa':'en',uiPreferences:{theme:'DARK'}};
+   ui.connectionRestored.then(()=>{if(!ui.account)say('کیف پولی متصل نیست. برای اتصال، دکمه بالا را بزنید.');});
+   ui.onStatusChange(async wallet=>{
+     if(!wallet)return;
+     const address=wallet.account?.address;
+     if(!address)return;
+     say('کیف پول متصل شد؛ در حال ذخیره آدرس…');
+     try{await save({address,chain:String(wallet.account.chain||'')});say('✅ کیف پول با موفقیت متصل و آدرس آن ذخیره شد.\n'+address,true);disconnect.classList.add('show');}
+     catch(e){say('اتصال انجام شد اما ذخیره آدرس ناموفق بود: '+e.message);}
+   });
+   disconnect.addEventListener('click',async()=>{try{await ui.disconnect();await save({address:''});disconnect.classList.remove('show');say('اتصال کیف پول قطع شد.');}catch(e){say('قطع اتصال ناموفق بود: '+e.message);}});
+ }catch(e){say(e.message||'خطا در راه‌اندازی TON Connect.');}
+})();
+</script></body></html>
