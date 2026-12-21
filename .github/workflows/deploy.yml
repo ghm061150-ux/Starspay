@@ -1,0 +1,45 @@
+name: Deploy Starspay to Telegram Serverless
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      migrate_safe:
+        description: 'Also apply safe database migrations only'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: starspay-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Deploy bot and Mini App
+        env:
+          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+        run: npx tgcloud push
+
+      - name: Apply safe database migrations (optional)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.migrate_safe == true }}
+        env:
+          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+        run: npx tgcloud migrate --safe
