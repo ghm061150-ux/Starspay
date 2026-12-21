@@ -1,45 +1,35 @@
-name: Deploy Starspay to Telegram Serverless
+name: Inspect Starspay Deployment
 
 on:
-  push:
-    branches: [main, master]
-  workflow_dispatch:
-    inputs:
-      migrate_safe:
-        description: 'Also apply safe database migrations only'
-        required: false
-        type: boolean
-        default: false
+workflow_dispatch:
 
 permissions:
-  contents: read
-
-concurrency:
-  group: starspay-production-deploy
-  cancel-in-progress: false
+contents: read
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+inspect:
+runs-on: ubuntu-latest
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+steps:
+  - name: Checkout repository
+    uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: npm install
+  - name: Set up Node.js
+    uses: actions/setup-node@v4
+    with:
+      node-version: 22
 
-      - name: Deploy bot and Mini App
-        env:
-          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
-        run: npx tgcloud push
+  - name: Install dependencies
+    run: npm install
 
-      - name: Apply safe database migrations (optional)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.migrate_safe == true }}
-        env:
-          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
-        run: npx tgcloud migrate --safe
+  - name: Fetch deployed state
+    env:
+      TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+    run: npx tgcloud fetch
+
+  - name: Check differences
+    env:
+      TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+    run: |
+      npx tgcloud status
+      npx tgcloud diff
